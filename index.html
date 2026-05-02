@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover for edge-to-edge on iPhone notch / Dynamic Island -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Still</title>
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- iOS PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Still">
+  <!-- apple-touch-icons injected programmatically by app.js (canvas-generated) -->
+
+  <!-- Theme & splash -->
+  <meta name="theme-color" content="#000000">
+  <meta name="msapplication-TileColor" content="#000000">
+
+  <!-- Prevent phone-number detection -->
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Full-bleed canvas for the breath ring -->
+  <canvas id="breathCanvas"></canvas>
+
+  <!-- Invisible tap target stretched over the canvas — accessible button -->
+  <button
+    id="tapTarget"
+    aria-label="Start breathing session"
+    tabindex="0"
+  ></button>
+
+  <!-- Phase label: shown above ring during an active session -->
+  <div id="phaseLabel" class="hidden" aria-hidden="true"></div>
+
+  <!-- Idle hint text -->
+  <div id="hint">tap to begin</div>
+
+  <!-- SVG session-progress arc (thin, minimal) -->
+  <svg id="progressSvg" viewBox="0 0 20 20" aria-hidden="true">
+    <circle id="progressTrack" cx="10" cy="10" r="8"/>
+    <circle id="progressArc"   cx="10" cy="10" r="8"/>
+  </svg>
+
+  <!-- Preset buttons -->
+  <div id="presets" aria-label="Breathing pattern presets">
+    <button class="preset-btn active" data-preset="coherent" aria-label="4-0-4-0 coherent breathing">4-0-4-0</button>
+    <button class="preset-btn"        data-preset="box"      aria-label="4-4-4-4 box breathing">4-4-4-4</button>
+    <button class="preset-btn"        data-preset="longex"   aria-label="4-2-6-2 long exhale breathing">4-2-6-2</button>
+  </div>
+
+  <!-- Install hint (shown after 10 s on first visit) -->
+  <div id="installHint" class="hidden" role="status"></div>
+
+  <!-- aria-live region for phase announcements (screen readers) -->
+  <div id="ariaLive" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
